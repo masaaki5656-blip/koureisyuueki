@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>事業計画書｜データに基づく収益シミュレーションと未来への投資</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Trust -->
+    <!-- Application Structure Plan: A single-page, data-driven business plan presentation. The structure is a logical argument built on official data: 1. Introduction of the dual-revenue model. 2. Presentation of the foundational market data (the "Why"). 3. The specific business scenario (the "How"). 4. Detailed, quantitative revenue simulations for both streams. 5. A powerful data visualization comparing the revenue streams. 6. The "Impact" section, showing how revenue translates to the mission. This structure moves from macro data to micro-simulation to ultimate purpose, making a compelling case for a co-founder. -->
+    <!-- Visualization & Content Choices: The page uses KPI cards (HTML/CSS) for key market statistics and a Bar Chart (Chart.js) as the central data visualization. Goal: Inform/Compare. Method: Structured HTML/CSS for cards, Chart.js for the bar chart. Interaction: On-scroll animations. Justification: KPI cards effectively highlight the foundational market data. The bar chart provides a stark, unforgettable visual comparison between the stable membership revenue and the massive, mission-driving bequest revenue, powerfully illustrating the business model's unique strength and potential. NO SVG/Mermaid used. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #FDFBF8; /* Warm White */
+            color: #3D3D3D; /* Dark Gray */
+        }
+        .accent-blue { color: #2A4A6A; }
+        .bg-accent-blue { background-color: #2A4A6A; }
+        .border-accent-blue { border-color: #2A4A6A; }
+        .accent-gold { color: #C09553; }
+        .bg-accent-gold { background-color: #C09553; }
+        .border-accent-gold { border-color: #C09553; }
+        .section-title { font-weight: 900; }
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4">
+            <h1 class="text-2xl md:text-3xl font-black accent-blue">【共同経営者資料】事業計画書</h1>
+            <p class="text-sm text-gray-600">最新データに基づく収益シミュレーションと、私たちの使命</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-16">
+        <div class="max-w-4xl mx-auto space-y-20">
+
+            <section class="fade-in-section text-center">
+                <h2 class="section-title text-3xl accent-blue mb-6">事業モデルの根拠となる、動かぬ「事実」</h2>
+                <p class="text-lg leading-relaxed">
+                    俺たちの事業は、情熱だけで動いているのではない。日本が抱える巨大な課題と、そこに眠る莫大な資産という、公的データに裏付けられた、極めて合理的な戦略に基づいている。
+                </p>
+            </section>
+            
+            <section class="fade-in-section">
+                <h2 class="section-title text-2xl text-center accent-blue mb-8">データで見る、私たちの市場（2025年推計）</h2>
+                <div class="grid md:grid-cols-2 gap-6 text-center">
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <p class="text-lg font-bold text-gray-500">独居高齢者数</p>
+                        <p class="text-5xl font-black accent-gold">900<span class="text-xl font-bold">万人超</span></p>
+                        <p class="text-xs text-gray-400 mt-1">出典: 総務省</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <p class="text-lg font-bold text-gray-500">認知症高齢者数</p>
+                        <p class="text-5xl font-black accent-gold">471<span class="text-xl font-bold">万人</span></p>
+                        <p class="text-xs text-gray-400 mt-1">出典: 厚生労働省</p>
+                    </div>
+                     <div class="bg-white p-6 rounded-lg shadow-lg col-span-2">
+                        <p class="text-lg font-bold text-gray-500">高齢者世帯の平均貯蓄額</p>
+                        <p class="text-5xl font-black accent-gold">2,509<span class="text-xl font-bold">万円</span></p>
+                        <p class="text-xs text-gray-400 mt-1">出典: 2024年調査 (中央値は約530万円)</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="fade-in-section">
+                <h2 class="section-title text-2xl text-center accent-blue mb-8">収益シミュレーション：会員2万人規模での試算</h2>
+                <div class="space-y-10">
+                    <div class="bg-white p-8 rounded-lg shadow-lg">
+                        <h3 class="font-bold text-xl mb-4">第一の柱：月額会費収益（事業を永続させるエンジン）</h3>
+                        <p class="text-gray-700 mb-4">安定した会費収益が、200人以上の専門スタッフの雇用と、高品質なサービス提供を支える、揺るぎない事業基盤となる。</p>
+                        <div class="text-center bg-gray-50 p-6 rounded">
+                            <p class="text-sm font-bold">20,000人 × 10,000円/月 × 12ヶ月</p>
+                            <p class="text-lg font-bold text-gray-500 mt-2">年間会費収益（概算）</p>
+                            <p class="text-5xl font-black accent-blue">24<span class="text-2xl font-bold">億円</span></p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-lg shadow-lg">
+                        <h3 class="font-bold text-xl mb-4">第二の柱：遺贈・寄付収益（使命を果たすための原資）</h3>
+                        <p class="text-gray-700 mb-4">私たちの究極の信頼の証として託される遺贈。これが、子ども支援という私たちの使命を、無限に遂行可能にする。</p>
+                        <p class="text-xs text-gray-500 mb-4">※年間死亡率4%、平均資産額2,560万円と仮定した場合の、理想的なポテンシャル値。</p>
+                        <div class="text-center bg-gray-50 p-6 rounded">
+                            <p class="text-sm font-bold">800人/年 (20,000人×4%) × 2,560万円/人</p>
+                            <p class="text-lg font-bold text-gray-500 mt-2">年間遺贈収益（ポテンシャル）</p>
+                            <p class="text-5xl font-black accent-gold">約205<span class="text-2xl font-bold">億円</span></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="fade-in-section">
+                <h2 class="section-title text-2xl text-center accent-blue mb-8">年間収益構造の可視化：基盤と使命</h2>
+                 <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">このグラフが、俺たちの事業の全てを物語っている。安定した青い「基盤」があるからこそ、黄金の「使命」を、どこまでも追い求めることができるんだ。</p>
+                <div class="bg-white p-8 rounded-lg shadow-lg">
+                    <div class="chart-container">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section class="fade-in-section text-center">
+                <h2 class="section-title text-3xl accent-blue mb-6">結論：この数字が創り出す未来</h2>
+                <div class="bg-white p-10 rounded-lg shadow-lg">
+                    <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-8 text-2xl font-bold">
+                        <div class="text-center">
+                            <p class="text-6xl mb-2">👴</p>
+                            <p>高齢者の<br>「ありがとう」(遺贈)</p>
+                        </div>
+                        <div class="text-4xl text-gray-300 font-light transform md:rotate-0 rotate-90">&rarr;</div>
+                        <div class="text-center">
+                            <p class="text-6xl mb-2">🏛️</p>
+                            <p>NPO法人<br>(税金ゼロ)</p>
+                        </div>
+                        <div class="text-4xl text-gray-300 font-light transform md:rotate-0 rotate-90">&rarr;</div>
+                        <div class="text-center">
+                            <p class="text-6xl mb-2">👧</p>
+                            <p>子ども支援<br>(無限の投資)</p>
+                        </div>
+                    </div>
+                    <p class="mt-8 text-xl leading-relaxed">
+                        **24億円**の安定収益で事業を永続させ、そこから生まれる究極の信頼の証である**年間205億円**というポテンシャルを持つ遺贈収益の全てを、子どもたちの未来のために投資する。これが、俺が創り上げた、持続可能な**「幸せの永久機関」**だ。
+                    </p>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="text-center py-10 mt-16 border-t">
+        <p class="text-gray-600">高齢者サポート事業所</p>
+    </footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+    new Chart(revenueCtx, {
+        type: 'bar',
+        data: {
+            labels: ['年間会費収益 (事業基盤)', '年間遺贈収益 (ミッション)'],
+            datasets: [{
+                label: '年間収益（円）',
+                data: [2400000000, 20480000000],
+                backgroundColor: [
+                    'rgba(42, 74, 106, 0.7)',
+                    'rgba(192, 149, 83, 0.7)'
+                ],
+                borderColor: [
+                    '#2A4A6A',
+                    '#C09553'
+                ],
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            indexAxis: 'y',
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            if (Array.isArray(label)) {
+                              return label.join(' ');
+                            } else {
+                              return label;
+                            }
+                        },
+                        label: function(context) {
+                            let value = context.parsed.x;
+                            if (value >= 100000000) {
+                                return (value / 100000000).toLocaleString('ja-JP') + ' 億円';
+                            }
+                            return value.toLocaleString('ja-JP') + ' 円';
+                        }
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: function(value) {
+                            if (value >= 100000000) {
+                                return (value / 100000000) + '億円';
+                            }
+                            return value;
+                        }
+                    }
+                }
+            }
+        }
+    });
+
+    const sections = document.querySelectorAll('.fade-in-section');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    sections.forEach(section => {
+        observer.observe(section);
+    });
+});
+</script>
+
+</body>
+</html>
